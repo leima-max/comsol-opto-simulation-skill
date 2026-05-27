@@ -1,0 +1,46 @@
+{
+  "name": "comsol-opto-simulation-skill",
+  "version": "2026.05.27",
+  "package_type": "single Codex/OpenAI-style skill package",
+  "source_repository": "materials-research-general-agent",
+  "description": "Standalone COMSOL optoelectronic simulation skill for optical, semiconductor, thermal-coupled, parameter-sweep, and detector-metric workflows.",
+  "skills_directory": "skills",
+  "skills": [
+    {
+      "name": "comsol-opto-simulation",
+      "category": "simulation",
+      "summary": "Configure, run, diagnose, and post-process COMSOL optical, semiconductor, thermal-coupled, and parameter-sweep simulations for thin-film optoelectronic devices.",
+      "requires_external_software": [
+        "COMSOL Multiphysics",
+        "COMSOL Semiconductor Module",
+        "COMSOL RF or Wave Optics workflow support where optical simulation is used",
+        "COMSOL Heat Transfer Module where thermal coupling is used"
+      ],
+      "optional_python_dependencies": [
+        "mph",
+        "JPype1",
+        "numpy",
+        "scipy",
+        "matplotlib"
+      ]
+    }
+  ],
+  "install_scripts": {
+    "python": "python scripts/install_skill.py --target <codex-project>",
+    "powershell": "scripts/install.ps1 -Target <codex-project>",
+    "shell": "scripts/install.sh <codex-project>"
+  },
+  "excluded_from_package": [
+    "COMSOL software",
+    "COMSOL license files",
+    "generated .mph models",
+    "skill-local vendor dependencies",
+    "simulation output folders",
+    "project-specific identity, memory, or device defaults"
+  ],
+  "notes": [
+    "This is a skill package, not a complete Agent workspace.",
+    "Scientific parameters must be supplied or verified by the user before production simulation.",
+    "Generated vendor dependencies and simulation outputs are intentionally ignored by Git."
+  ]
+}
